@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAREC — Guide de révision radioamateur</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111418;
+    --surface2: #181c22;
+    --border: #252a33;
+    --accent: #00e5a0;
+    --accent2: #00b8ff;
+    --accent3: #ffb300;
+    --danger: #ff4d4d;
+    --text: #e8edf5;
+    --muted: #6b7585;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 3rem 2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+  }
+  header h1 span { color: var(--accent); }
+  .header-sub {
+    margin-top: 0.7rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .exam-badges {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    border: 1px solid;
+  }
+  .badge-green { border-color: var(--accent); color: var(--accent); }
+  .badge-blue { border-color: var(--accent2); color: var(--accent2); }
+  .badge-orange { border-color: var(--accent3); color: var(--accent3); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.3s;
+    z-index: 1000;
+    width: 0%;
+  }
+
+  /* LAYOUT */
+  .container {
+    display: flex;
+    min-height: calc(100vh - 200px);
+  }
+
+  /* SIDEBAR */
+  nav.sidebar {
+    width: 240px;
+    min-width: 240px;
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .nav-section-title {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    padding: 0.5rem 1.2rem;
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: color 0.15s, background 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .nav-item:hover { color: var(--text); background: var(--surface); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(0,229,160,0.04); }
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    padding: 2rem;
+    max-width: 860px;
+  }
+
+  /* SECTION */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .chapter-header h2 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    margin-top: 0.3rem;
+    color: #fff;
+  }
+  .chapter-header p {
+    color: var(--muted);
+    font-size: 0.875rem;
+    margin-top: 0.4rem;
+    line-height: 1.6;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-title .icon {
+    font-size: 1rem;
+  }
+  .card p, .card li {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #c0c8d8;
+  }
+  .card ul, .card ol { padding-left: 1.2rem; margin-top: 0.5rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* FORMULA BLOCK */
+  .formula {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .formula .label {
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  /* HIGHLIGHT */
+  .highlight {
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+  .highlight-blue {
+    background: rgba(0,184,255,0.07);
+    border-color: rgba(0,184,255,0.2);
+    color: var(--accent2);
+  }
+  .highlight-orange {
+    background: rgba(255,179,0,0.07);
+    border-color: rgba(255,179,0,0.2);
+    color: var(--accent3);
+  }
+  .highlight-red {
+    background: rgba(255,77,77,0.07);
+    border-color: rgba(255,77,77,0.2);
+    color: var(--danger);
+  }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-family: var(--mono);
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: #c0c8d8;
+  }
+  tr:hover td { background: var(--surface2); }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+  @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-question {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: var(--muted);
+    transition: all 0.15s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); color: var(--text); }
+  .quiz-opt.correct { border-color: var(--accent); background: rgba(0,229,160,0.07); color: var(--accent); }
+  .quiz-opt.wrong { border-color: var(--danger); background: rgba(255,77,77,0.07); color: var(--danger); }
+  .quiz-explanation {
+    margin-top: 0.8rem;
+    padding: 0.7rem 1rem;
+    background: rgba(0,229,160,0.05);
+    border-left: 2px solid var(--accent);
+    font-size: 0.8rem;
+    color: #c0c8d8;
+    display: none;
+    line-height: 1.6;
+  }
+  .quiz-explanation.show { display: block; }
+  .quiz-score {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    text-align: center;
+    display: none;
+  }
+  .quiz-score.show { display: block; }
+  .quiz-score h3 { font-size: 1.5rem; color: var(--accent); }
+  .quiz-score p { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+  .btn {
+    display: inline-block;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.5rem 1.2rem;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-top: 1rem;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); }
+  .btn-blue { border-color: var(--accent2); color: var(--accent2); }
+  .btn-blue:hover { background: var(--accent2); color: var(--bg); }
+
+  /* TAG PILL */
+  .pill {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    margin: 0.15rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    display: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .mobile-nav-item {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .mobile-nav-item.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 760px) {
+    nav.sidebar { display: none; }
+    .mobile-nav { display: flex; }
+    main { padding: 1.2rem; }
+    .container { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header>
+  <div class="header-tag">// Guide de révision</div>
+  <h1>Examen <span>HAREC</span><br>Radioamateur</h1>
+  <p class="header-sub">Préparation complète au certificat d'opérateur — adapté aux étudiants avec bases en électronique. Réglementation + Technique.</p>
+  <div class="exam-badges">
+    <span class="badge badge-green">Gratuit · ANFR</span>
+    <span class="badge badge-blue">2 épreuves QCM · 20 q. chacune</span>
+    <span class="badge badge-orange">10/20 min requis par épreuve</span>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav"></div>
+
+<div class="container">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-section-title">Introduction</div>
+    <div class="nav-item active" data-section="accueil"><div class="nav-dot"></div> Accueil & Méthode</div>
+
+    <div class="nav-section-title">Partie Réglementation</div>
+    <div class="nav-item" data-section="regl1"><div class="nav-dot"></div> Textes & Organismes</div>
+    <div class="nav-item" data-section="regl2"><div class="nav-dot"></div> Indicatifs & Bandes</div>
+    <div class="nav-item" data-section="regl3"><div class="nav-dot"></div> Exploitation & Obligations</div>
+
+    <div class="nav-section-title">Partie Technique</div>
+    <div class="nav-item" data-section="tech1"><div class="nav-dot"></div> Électricité de base</div>
+    <div class="nav-item" data-section="tech2"><div class="nav-dot"></div> Composants & Circuits</div>
+    <div class="nav-item" data-section="tech3"><div class="nav-dot"></div> Propagation & Antennes</div>
+    <div class="nav-item" data-section="tech4"><div class="nav-dot"></div> Émetteurs & Récepteurs</div>
+    <div class="nav-item" data-section="tech5"><div class="nav-dot"></div> Mesures & Perturbations</div>
+
+    <div class="nav-section-title">Révision</div>
+    <div class="nav-item" data-section="quiz1"><div class="nav-dot"></div> QCM Réglementation</div>
+    <div class="nav-item" data-section="quiz2"><div class="nav-dot"></div> QCM Technique</div>
+    <div class="nav-item" data-section="recap"><div class="nav-dot"></div> Aide-mémoire final</div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <div class="section active" id="s-accueil">
+      <div class="chapter-header">
+        <div class="chapter-tag">// introduction</div>
+        <h2>Bienvenue</h2>
+        <p>Ce guide couvre tout le programme HAREC. En 4e IG2I, tu as déjà une bonne base — tu vas aller vite sur la technique.</p>
+      </div>
+
+      <div class="highlight">💡 L'examen est <strong>100% gratuit</strong>. Il se passe à l'ANFR (agence nationale des fréquences), sur ordinateur, QCM. Il faut 10/20 dans chaque épreuve séparément.</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> Épreuve Réglementation</div>
+          <p>20 questions · 15 minutes<br>Textes UIT, réglementation française, bandes autorisées, obligations de l'opérateur.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="icon">⚡</span> Épreuve Technique</div>
+          <p>20 questions · 30 minutes<br>Électricité, composants, antennes, propagation, émetteurs/récepteurs, mesures.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🗺️</span> Plan de révision recommandé</div>
+        <ol>
+          <li>Lis chaque chapitre dans l'ordre (environ 2h au total)</li>
+          <li>Fait les QCM de chaque partie au fur et à mesure</li>
+          <li>Reviens sur l'aide-mémoire final avant l'examen</li>
+          <li>Entraîne-toi sur <strong>exam1.r-e-f.org</strong> pour les vraies questions</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📡</span> C'est quoi un radioamateur ?</div>
+        <p>Un radioamateur est une personne qui, <strong>sans intérêt pécuniaire</strong>, expérimente les techniques de radiocommunication. En France, le certificat HAREC (Harmonised Amateur Radio Examination Certificate) est la seule classe d'opérateur. Il donne accès à toutes les bandes et tous les modes avec des puissances allant jusqu'à <strong>500 W</strong> (en dessous de 28 MHz).</p>
+      </div>
+    </div>
+
+    <!-- ===== REGL 1 ===== -->
+    <div class="section" id="s-regl1">
+      <div class="chapter-header">
+        <div class="chapter-tag">// réglementation · 01</div>
+        <h2>Textes & Organismes</h2>
+        <p>La réglementation radio s'organise en couches : internationale → européenne → nationale.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌐</span> Hiérarchie des textes</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Niveau</th><th>Organisme</th><th>Texte</th></tr>
+            <tr><td>International</td><td>UIT (Union Int. des Télécoms)</td><td>Règlement des radiocommunications (RR)</td></tr>
+            <tr><td>Européen</td><td>CEPT</td><td>Recommandation T/R 61-01, T/R 61-02</td></tr>
+            <tr><td>National</td><td>Parlement / Premier Ministre</td><td>CPCE (Code des Postes et Comm. Élec.)</td></tr>
+            <tr><td>Exécution</td><td>ANFR / ARCEP</td><td>Arrêté du 21/09/2000 + modifications</td></tr>
+          </table>
+        </div>
+        <div class="highlight highlight-blue" style="margin-top:0.8rem">⚠️ Le spectre radioélectrique est un <strong>bien public de l'État</strong> (art. L41-1 CPCE). C'est le Premier Ministre qui le répartit entre l'ARCEP, le CSA et les services de l'État.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🏛️</span> Les acteurs clés</div>
+        <ul>
+          <li><strong>UIT</strong> : organisme de l'ONU, établit les règles mondiales. La résolution n°640 du RR concerne les radioamateurs.</li>
+          <li><strong>CEPT</strong> : Conférence Européenne des Postes et Télécommunications. Harmonise les règles en Europe. T/R 61-01 = libre circulation des radioamateurs CEPT dans les pays membres (séjours &lt; 3 mois sans formalité).</li>
+          <li><strong>ANFR</strong> : Agence Nationale des Fréquences. Organise les examens, délivre les certificats et les indicatifs.</li>
+          <li><strong>ARCEP</strong> : régulateur télécom français (Internet, opérateurs...).</li>
+          <li><strong>REF</strong> : Réseau des Émetteurs Français, principale association de radioamateurs française.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📜</span> Bases légales nationales</div>
+        <ul>
+          <li><strong>Article L41-1 CPCE</strong> : le spectre appartient au domaine public de l'État.</li>
+          <li><strong>Article L33-3 CPCE</strong> : autorise les radioamateurs (stations expérimentales sans intérêt pécuniaire).</li>
+          <li><strong>Arrêté du 21/09/2000</strong> : conditions d'obtention du certificat d'opérateur. Modifié notamment en 2012 (suppression de la télégraphie obligatoire).</li>
+        </ul>
+        <div class="highlight highlight-orange">💡 Les textes UIT ne s'appliquent en France qu'une fois retranscrits en droit français.</div>
+      </div>
+    </div>
+
+    <!-- ===== REGL 2 ===== -->
+    <div class="section" id="s-regl2">
+      <div class="chapter-header">
+        <div class="chapter-tag">// réglementation · 02</div>
+        <h2>Indicatifs & Bandes</h2>
+        <p>Ton identité radio et les fréquences où tu peux émettre.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📛</span> Structure d'un indicatif</div>
+        <p>Un indicatif se compose de : <strong>préfixe + chiffre + suffixe (2 à 4 lettres)</strong></p>
+        <div class="formula">
+          <div class="label">Exemple</div>
+          F4 ABC<br>
+          F = France métropolitaine · 4 = classe unique HAREC · ABC = suffixe
+        </div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Préfixe</th><th>Zone</th></tr>
+            <tr><td>F</td><td>France métropolitaine</td></tr>
+            <tr><td>TK</td><td>Corse</td></tr>
+            <tr><td>FM</td><td>Martinique</td></tr>
+            <tr><td>FY</td><td>Guyane</td></tr>
+          </table>
+        </div>
+        <div class="highlight highlight-blue">Les indicatifs et certificats sont <strong>délivrés par l'ANFR</strong> depuis décembre 2014.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📻</span> Puissances autorisées (HAREC)</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Bande</th><th>Puissance max</th></tr>
+            <tr><td>1,810 à 28 MHz (HF)</td><td>500 W</td></tr>
+            <tr><td>28 à 30 MHz</td><td>250 W</td></tr>
+            <tr><td>&gt; 30 MHz (VHF/UHF)</td><td>120 W</td></tr>
+            <tr><td>Bande 60 m (~5 MHz)</td><td>15 W</td></tr>
+            <tr><td>Bandes 630 m, 2200 m</td><td>1 W</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🎚️</span> Bandes radioamateurs principales</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Bande</th><th>Fréquences</th><th>Propagation typique</th></tr>
+            <tr><td>160 m</td><td>1,810 – 2,000 MHz</td><td>Onde de sol, DX nocturne</td></tr>
+            <tr><td>80 m</td><td>3,5 – 3,8 MHz</td><td>Régional / Europe la nuit</td></tr>
+            <tr><td>40 m</td><td>7,0 – 7,2 MHz</td><td>DX, intercontinental</td></tr>
+            <tr><td>20 m</td><td>14,0 – 14,35 MHz</td><td>DX mondial (meilleur)</td></tr>
+            <tr><td>10 m</td><td>28 – 29,7 MHz</td><td>Excellent en haut cycle solaire</td></tr>
+            <tr><td>2 m</td><td>144 – 146 MHz</td><td>Locale, FM voice, satellites</td></tr>
+            <tr><td>70 cm</td><td>430 – 440 MHz</td><td>Locale, relais, ATV</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌍</span> Circulation internationale</div>
+        <ul>
+          <li>Dans les pays <strong>CEPT T/R 61-01</strong> : tu peux opérer <strong>sans formalité jusqu'à 3 mois</strong>. Préfixe : préfixe du pays visité + ton indicatif (ex : DL/F4ABC en Allemagne).</li>
+          <li>Séjour &gt; 3 mois : il faut demander un indicatif local.</li>
+          <li>Hors CEPT : contacter l'administration du pays, parfois repasser l'examen local.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== REGL 3 ===== -->
+    <div class="section" id="s-regl3">
+      <div class="chapter-header">
+        <div class="chapter-tag">// réglementation · 03</div>
+        <h2>Exploitation & Obligations</h2>
+        <p>Ce que tu dois faire (et ne pas faire) une fois ta licence obtenue.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔴</span> Équipement obligatoire de la station</div>
+        <div class="highlight highlight-red">L'unique équipement <strong>obligatoire</strong> est un <strong>indicateur de puissance</strong> (wattmètre).</div>
+        <p style="margin-top:0.5rem">Le filtre secteur n'est plus considéré comme obligatoire depuis les modifications récentes (2023). Tous les équipements commerciaux doivent porter le marquage CE.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📖</span> Le journal de station</div>
+        <p>Plus obligatoire légalement, mais très fortement recommandé. Il sert à garder trace des liaisons (QSO). Un QSO est une liaison établie entre deux stations.</p>
+        <p style="margin-top:0.5rem">Les données habituellement notées : date, heure UTC, indicatif du correspondant, fréquence, mode, rapport RST.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🗣️</span> Codes Q & rapport RST</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Code Q</th><th>Signification</th></tr>
+            <tr><td>QRZ</td><td>Qui m'appelle ?</td></tr>
+            <tr><td>QSO</td><td>Liaison radio</td></tr>
+            <tr><td>QSL</td><td>Accusé de réception (carte QSL)</td></tr>
+            <tr><td>QRN</td><td>Parasites atmosphériques</td></tr>
+            <tr><td>QRM</td><td>Brouillage d'origine humaine</td></tr>
+            <tr><td>QRT</td><td>Cessation d'émission</td></tr>
+            <tr><td>QTH</td><td>Localisation</td></tr>
+            <tr><td>QRB</td><td>Distance entre les stations</td></tr>
+            <tr><td>QRG</td><td>Fréquence exacte</td></tr>
+          </table>
+        </div>
+        <p style="margin-top:0.6rem">Rapport <strong>RST</strong> = Readability (1-5) · Signal (1-9) · Tone (1-9). Ex : 599 = parfait en télégraphie.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🚫</span> Ce qui est interdit</div>
+        <ul>
+          <li>Émettre <strong>sans identificateur</strong> (indicatif obligatoire)</li>
+          <li>Communications à but <strong>lucratif</strong></li>
+          <li>Retransmission de contenu <strong>tiers non-amateur</strong></li>
+          <li>Brouillage intentionnel d'autres stations</li>
+          <li>Émettre sur les fréquences de <strong>détresse</strong> (156,800 MHz, 2182 kHz…) sans urgence</li>
+          <li>Dépasser les puissances autorisées</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🆘</span> Priorité absolue : appels de détresse</div>
+        <div class="highlight highlight-red">Un radioamateur a l'<strong>obligation</strong> de prêter son concours en cas d'urgence ou de danger pour des vies humaines, même si cela implique de dépasser momentanément les limites réglementaires de fréquence ou puissance.</div>
+      </div>
+    </div>
+
+    <!-- ===== TECH 1 ===== -->
+    <div class="section" id="s-tech1">
+      <div class="chapter-header">
+        <div class="chapter-tag">// technique · 01</div>
+        <h2>Électricité de base</h2>
+        <p>Ce que tu connais déjà en grande partie depuis l'IG2I — mais vu sous l'angle radio.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">⚡</span> Loi d'Ohm & Puissance</div>
+        <div class="formula">
+          <div class="label">Loi d'Ohm</div>
+          U = R × I &nbsp;|&nbsp; I = U/R &nbsp;|&nbsp; R = U/I
+        </div>
+        <div class="formula">
+          <div class="label">Puissance électrique</div>
+          P = U × I = R × I² = U²/R &nbsp;&nbsp;(en Watts)
+        </div>
+        <div class="formula">
+          <div class="label">Puissance en dBm (référence 1 mW)</div>
+          P(dBm) = 10 × log₁₀(P_mW)
+        </div>
+        <p style="margin-top:0.8rem">En alternatif : <strong>U_eff = U_max / √2 ≈ 0,707 × U_max</strong></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📊</span> Décibels — à connaître par cœur</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>dB</th><th>Rapport de puissance</th><th>Rapport de tension</th></tr>
+            <tr><td>0 dB</td><td>×1 (pas de changement)</td><td>×1</td></tr>
+            <tr><td>3 dB</td><td>×2</td><td>×√2 ≈ ×1,41</td></tr>
+            <tr><td>6 dB</td><td>×4</td><td>×2</td></tr>
+            <tr><td>10 dB</td><td>×10</td><td>×3,16</td></tr>
+            <tr><td>20 dB</td><td>×100</td><td>×10</td></tr>
+            <tr><td>-3 dB</td><td>÷2</td><td>÷√2</td></tr>
+            <tr><td>-10 dB</td><td>÷10</td><td>÷3,16</td></tr>
+          </table>
+        </div>
+        <div class="highlight">💡 Les dB <strong>s'additionnent</strong> pour multiplier les gains : +10 dB suivi de +3 dB = +13 dB = ×20 en puissance.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔌</span> Résistances en série / parallèle</div>
+        <div class="formula">
+          <div class="label">En série</div>
+          R_total = R1 + R2 + R3 + ...
+        </div>
+        <div class="formula">
+          <div class="label">En parallèle (deux résistances)</div>
+          R_total = (R1 × R2) / (R1 + R2)
+        </div>
+        <p style="margin-top:0.5rem">En parallèle la résistance totale est <strong>toujours inférieure</strong> à la plus petite résistance.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌊</span> Courant alternatif</div>
+        <div class="formula">
+          <div class="label">Relation fréquence / période</div>
+          f = 1/T &nbsp;|&nbsp; T = 1/f &nbsp;&nbsp;(f en Hz, T en secondes)
+        </div>
+        <div class="formula">
+          <div class="label">Longueur d'onde</div>
+          λ = c / f &nbsp;&nbsp;(c = 3×10⁸ m/s, f en Hz)
+          λ(m) ≈ 300 / f(MHz)
+        </div>
+        <div class="highlight highlight-blue">Exemple : 145 MHz → λ ≈ 300/145 ≈ 2,07 m → bande "2 mètres"</div>
+      </div>
+    </div>
+
+    <!-- ===== TECH 2 ===== -->
+    <div class="section" id="s-tech2">
+      <div class="chapter-header">
+        <div class="chapter-tag">// technique · 02</div>
+        <h2>Composants & Circuits</h2>
+        <p>Les briques fondamentales de tout émetteur/récepteur.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🧱</span> Condensateur</div>
+        <ul>
+          <li><strong>Rôle</strong> : stocke l'énergie sous forme de champ électrique, bloque le courant continu, laisse passer l'alternatif.</li>
+          <li>Réactance capacitive : <strong>Xc = 1/(2πfC)</strong> → diminue quand f augmente (court-circuit en HF)</li>
+          <li>En série : 1/C_tot = 1/C1 + 1/C2 · En parallèle : C_tot = C1 + C2</li>
+          <li>Unités : Farad (F), µF (10⁻⁶), nF (10⁻⁹), pF (10⁻¹²)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌀</span> Inductance (bobine)</div>
+        <ul>
+          <li><strong>Rôle</strong> : stocke l'énergie sous forme de champ magnétique, bloque l'alternatif, laisse passer le continu.</li>
+          <li>Réactance inductive : <strong>XL = 2πfL</strong> → augmente avec f (circuit ouvert en HF)</li>
+          <li>En série : L_tot = L1 + L2 · En parallèle : 1/L_tot = 1/L1 + 1/L2</li>
+          <li>Unités : Henry (H), mH, µH</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🎯</span> Circuit LC — Résonance</div>
+        <div class="formula">
+          <div class="label">Fréquence de résonance</div>
+          f₀ = 1 / (2π√(LC)) &nbsp;&nbsp;L en H, C en F
+        </div>
+        <p style="margin-top:0.5rem">À la résonance : XL = XC, le circuit est purement résistif. C'est la base des <strong>filtres</strong> et de la <strong>sélection de fréquence</strong>.</p>
+        <div class="highlight">Le <strong>facteur Q</strong> mesure la sélectivité du circuit : Q élevé = filtre très sélectif (bande passante étroite).</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">💡</span> Transistors & Diodes</div>
+        <ul>
+          <li><strong>Diode</strong> : laisse passer le courant dans un seul sens. Utilisée en détection, redressement, protection.</li>
+          <li><strong>Transistor BJT</strong> : amplification, commutation. Courant de base contrôle le courant collecteur.</li>
+          <li><strong>Transistor FET</strong> : contrôlé en tension (grille). Très utilisé en RF car faible bruit.</li>
+          <li><strong>Varicap (diode varactor)</strong> : capacité variable avec la tension → utilisée dans les oscillateurs (VCO, PLL).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔀</span> Filtres</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Type</th><th>Laisse passer</th><th>Bloque</th><th>Usage radio</th></tr>
+            <tr><td>Passe-bas</td><td>Basses fréquences</td><td>Harmoniques</td><td>En sortie d'émetteur</td></tr>
+            <tr><td>Passe-haut</td><td>Hautes fréquences</td><td>BF, CB</td><td>Entrée récepteur HF</td></tr>
+            <tr><td>Passe-bande</td><td>Bande étroite</td><td>Reste</td><td>Filtre FI récepteur</td></tr>
+            <tr><td>Coupe-bande</td><td>Tout sauf une bande</td><td>Bande gênante</td><td>Piège à harmoniques</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TECH 3 ===== -->
+    <div class="section" id="s-tech3">
+      <div class="chapter-header">
+        <div class="chapter-tag">// technique · 03</div>
+        <h2>Propagation & Antennes</h2>
+        <p>Le cœur du radioamateurisme — comment les ondes voyagent et comment les rayonner efficacement.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌐</span> Modes de propagation</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Mode</th><th>Fréquences</th><th>Distance</th></tr>
+            <tr><td>Onde de sol</td><td>LF, MF (160 m, 80 m)</td><td>Jusqu'à ~1000 km</td></tr>
+            <tr><td>Onde ionosphérique</td><td>HF (3–30 MHz)</td><td>Mondial (DX)</td></tr>
+            <tr><td>Troposphère</td><td>VHF/UHF</td><td>Quelques centaines km</td></tr>
+            <tr><td>Vue directe</td><td>VHF/UHF/SHF</td><td>Horizon radio (~50 km)</td></tr>
+            <tr><td>EME (lune)</td><td>VHF et +</td><td>Mondial via la Lune</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🌙</span> L'ionosphère</div>
+        <p>L'ionosphère est une couche de l'atmosphère ionisée par le rayonnement solaire. Elle réfléchit (réfracte) les ondes HF vers le sol.</p>
+        <ul style="margin-top:0.5rem">
+          <li><strong>Couche D</strong> (60-90 km) : présente surtout le jour, absorbe les basses fréquences HF.</li>
+          <li><strong>Couche E</strong> (90-130 km) : propagation à courte distance, réflexion sporadique (Es).</li>
+          <li><strong>Couche F</strong> (150-400 km) : F1 et F2. Principal responsable des DX en HF. F2 fusionne la nuit.</li>
+        </ul>
+        <div class="highlight highlight-orange">Le <strong>cycle solaire</strong> (~11 ans) influence fortement la propagation : plus d'activité solaire = ionosphère plus dense = meilleures conditions en HF, notamment sur 10 m et 28 MHz.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📡</span> Antennes — Concepts clés</div>
+        <div class="formula">
+          <div class="label">Demi-onde (dipôle) en mètres</div>
+          L(m) = 150 / f(MHz) &nbsp;&nbsp;(théorique)
+          L(m) ≈ 143 / f(MHz) &nbsp;&nbsp;(pratique, facteur de raccourcissement)
+        </div>
+        <div class="formula">
+          <div class="label">Quart d'onde (verticale)</div>
+          L(m) = 75 / f(MHz)
+        </div>
+        <ul style="margin-top:0.7rem">
+          <li><strong>Impédance du dipôle 1/2 onde</strong> : ~73 Ω en espace libre</li>
+          <li><strong>Impédance verticale 1/4 onde</strong> : ~35-50 Ω (avec plan de masse)</li>
+          <li>Câble coaxial 50 Ω : standard en HF · 75 Ω : TV/satellite</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📈</span> Gain d'antenne</div>
+        <ul>
+          <li><strong>dBi</strong> : gain par rapport à un rayonnement isotrope (source ponctuelle)</li>
+          <li><strong>dBd</strong> : gain par rapport à un dipôle · 1 dBd ≈ 2,15 dBi</li>
+          <li>Un dipôle a un gain de 2,15 dBi = 0 dBd</li>
+          <li>Un Yagi 3 éléments ≈ 7-8 dBd</li>
+        </ul>
+        <div class="highlight">Le gain d'une antenne est <strong>réciproque</strong> : une antenne gagne autant en émission qu'en réception dans la même direction.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔁</span> ROS (Rapport d'Ondes Stationnaires) / SWR</div>
+        <p>Le ROS mesure l'adaptation entre la ligne d'alimentation et l'antenne. Un ROS de <strong>1:1</strong> est parfait (toute la puissance rayonnée). Un ROS élevé signifie que de la puissance est réfléchie vers l'émetteur.</p>
+        <div class="table-wrap" style="margin-top:0.5rem">
+          <table>
+            <tr><th>ROS</th><th>Puissance réfléchie</th><th>Commentaire</th></tr>
+            <tr><td>1:1</td><td>0%</td><td>Parfait</td></tr>
+            <tr><td>1,5:1</td><td>4%</td><td>Acceptable</td></tr>
+            <tr><td>2:1</td><td>11%</td><td>Limite raisonnable</td></tr>
+            <tr><td>3:1</td><td>25%</td><td>Mauvais</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TECH 4 ===== -->
+    <div class="section" id="s-tech4">
+      <div class="chapter-header">
+        <div class="chapter-tag">// technique · 04</div>
+        <h2>Émetteurs & Récepteurs</h2>
+        <p>Comprendre la chaîne de transmission de A à Z.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🎙️</span> Modes de modulation</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Mode</th><th>Sigle</th><th>Usage</th><th>Bande passante</th></tr>
+            <tr><td>Amplitude Modulée</td><td>AM / A3E</td><td>Radiodiffusion</td><td>~9 kHz</td></tr>
+            <tr><td>Bande Latérale Unique</td><td>SSB (USB/LSB)</td><td>HF voix</td><td>~3 kHz</td></tr>
+            <tr><td>Fréquence Modulée</td><td>FM / F3E</td><td>VHF locale</td><td>~15 kHz</td></tr>
+            <tr><td>Télégraphie</td><td>CW / A1A</td><td>Morse</td><td>~200 Hz</td></tr>
+            <tr><td>RTTY / PSK31</td><td>F1B / J2B</td><td>Données numériques</td><td>Variable</td></tr>
+          </table>
+        </div>
+        <div class="highlight highlight-blue">En HF en-dessous de 10 MHz, on utilise conventionnellement la <strong>LSB</strong> (bande latérale inférieure). Au-dessus : <strong>USB</strong>.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📻</span> Architecture d'un récepteur superhétérodyne</div>
+        <ol style="margin-top:0.5rem">
+          <li><strong>Antenne</strong> → signal reçu</li>
+          <li><strong>Amplificateur HF</strong> (ou atténuateur) → adapte le niveau</li>
+          <li><strong>Mélangeur</strong> → mélange avec l'oscillateur local (OL) → produit la FI</li>
+          <li><strong>Filtre FI</strong> → sélectivité, supprime les fréquences indésirables</li>
+          <li><strong>Amplificateur FI</strong> → gain principal</li>
+          <li><strong>Détecteur/Démodulateur</strong> → extrait le signal audio</li>
+          <li><strong>Amplificateur BF</strong> → haut-parleur</li>
+        </ol>
+        <div class="formula">
+          <div class="label">Fréquence intermédiaire (FI)</div>
+          f_FI = f_signal - f_OL &nbsp;&nbsp;(ou f_OL - f_signal)
+          Typiquement 455 kHz (AM) ou 10,7 MHz (FM VHF)
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📤</span> Chaîne d'émission</div>
+        <ol style="margin-top:0.5rem">
+          <li><strong>Microphone</strong> → signal BF</li>
+          <li><strong>Modulateur</strong> → applique la modulation sur la porteuse</li>
+          <li><strong>Oscillateur</strong> (quartz, PLL, DDS) → génère la fréquence</li>
+          <li><strong>Amplificateur linéaire</strong> → monte en puissance</li>
+          <li><strong>Filtre passe-bas</strong> → élimine les harmoniques</li>
+          <li><strong>Antenne</strong> → rayonnement</li>
+        </ol>
+        <div class="highlight highlight-red">Les <strong>harmoniques</strong> sont des multiples de la fréquence fondamentale (2f, 3f...). Ils doivent être atténués par un filtre passe-bas pour ne pas perturber d'autres services.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔒</span> PLL & Synthèse de fréquence</div>
+        <p>La boucle à verrouillage de phase (PLL) est utilisée dans tous les émetteurs-récepteurs modernes pour générer des fréquences très précises et stables. Elle compare la phase de l'oscillateur interne avec une référence (quartz) et se corrige automatiquement.</p>
+        <p style="margin-top:0.5rem">La <strong>DDS</strong> (Direct Digital Synthesis) est une alternative numérique permettant une grande agilité de fréquence.</p>
+      </div>
+    </div>
+
+    <!-- ===== TECH 5 ===== -->
+    <div class="section" id="s-tech5">
+      <div class="chapter-header">
+        <div class="chapter-tag">// technique · 05</div>
+        <h2>Mesures & Perturbations</h2>
+        <p>Mesurer sa station et éviter (ou résoudre) les problèmes d'interférences.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🔧</span> Instruments de mesure</div>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Instrument</th><th>Mesure</th><th>Connexion</th></tr>
+            <tr><td>Voltmètre</td><td>Tension</td><td>En parallèle</td></tr>
+            <tr><td>Ampèremètre</td><td>Courant</td><td>En série</td></tr>
+            <tr><td>Ohmmètre</td><td>Résistance</td><td>Sur circuit hors tension</td></tr>
+            <tr><td>Wattmètre (ROS-mètre)</td><td>Puissance & ROS</td><td>En ligne coax</td></tr>
+            <tr><td>Analyseur de spectre</td><td>Spectre fréquentiel</td><td>En ligne</td></tr>
+            <tr><td>Oscilloscope</td><td>Signal temporel</td><td>En parallèle</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📻</span> Bruits & Sensibilité</div>
+        <ul>
+          <li><strong>Plancher de bruit</strong> : niveau minimum sous lequel un signal ne peut être détecté.</li>
+          <li><strong>Facteur de bruit (NF)</strong> : en dB, mesure la dégradation du rapport signal/bruit par l'équipement. Plus c'est bas, mieux c'est.</li>
+          <li><strong>S-mètre</strong> : S1 à S9, puis S9+10 dB, +20 dB... Chaque point S = 6 dB de différence de puissance.</li>
+        </ul>
+        <div class="formula">
+          <div class="label">Sensibilité</div>
+          Puissance minimale (µV en entrée 50Ω) pour un rapport signal/bruit acceptable (S+N/N = 10 dB typiquement)
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">⚠️</span> Perturbations & CEM</div>
+        <p>La Compatibilité ÉlectroMagnétique (CEM) concerne la coexistence des équipements électroniques sans perturbation mutuelle.</p>
+        <ul style="margin-top:0.5rem">
+          <li><strong>Harmoniques d'émetteur</strong> : atténuer avec filtre passe-bas sur le coax.</li>
+          <li><strong>Intermodulation</strong> : produits parasites créés lorsque deux signaux forts arrivent en même temps (récepteur surchargé).</li>
+          <li><strong>Parasites secteur</strong> : utiliser un filtre secteur, câble torsadé, ferrites sur les câbles d'alimentation.</li>
+          <li><strong>TVI (perturbation TV)</strong> : blindage + filtre passe-bas coté émetteur, filtre passe-haut côté TV.</li>
+          <li><strong>Blindage</strong> : cage de Faraday contre le champ électrique ; anneau de ferrite contre le champ magnétique (courants de mode commun).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">⚡</span> Sécurité électrique</div>
+        <div class="highlight highlight-red">⚠️ <strong>Risques importants</strong> avec les amplificateurs HF : tensions de plusieurs centaines de volts. Toujours <strong>décharger les condensateurs HT</strong> avant toute intervention. Ne jamais travailler seul sur des équipements sous tension HT.</div>
+        <ul style="margin-top:0.5rem">
+          <li>Prise de terre obligatoire pour la station (sécurité et qualité du signal)</li>
+          <li>Parafoudre conseillé sur les câbles coax en cas d'orage</li>
+          <li>Radiations RF : ne jamais placer l'antenne proche des personnes ; respecter les distances de sécurité SAR</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== QUIZ REGL ===== -->
+    <div class="section" id="s-quiz1">
+      <div class="chapter-header">
+        <div class="chapter-tag">// QCM · réglementation</div>
+        <h2>Questions de réglementation</h2>
+        <p>10 questions dans l'esprit de l'examen ANFR. Clique sur la réponse, l'explication apparaît.</p>
+      </div>
+      <div id="quiz-regl-container"></div>
+      <div class="quiz-score" id="score-regl">
+        <h3 id="score-regl-val"></h3>
+        <p id="score-regl-msg"></p>
+        <button class="btn" onclick="resetQuiz('regl')">Recommencer</button>
+      </div>
+    </div>
+
+    <!-- ===== QUIZ TECH ===== -->
+    <div class="section" id="s-quiz2">
+      <div class="chapter-header">
+        <div class="chapter-tag">// QCM · technique</div>
+        <h2>Questions techniques</h2>
+        <p>10 questions sur la technique radio. Réfléchis bien avant de répondre !</p>
+      </div>
+      <div id="quiz-tech-container"></div>
+      <div class="quiz-score" id="score-tech">
+        <h3 id="score-tech-val"></h3>
+        <p id="score-tech-msg"></p>
+        <button class="btn" onclick="resetQuiz('tech')">Recommencer</button>
+      </div>
+    </div>
+
+    <!-- ===== RECAP ===== -->
+    <div class="section" id="s-recap">
+      <div class="chapter-header">
+        <div class="chapter-tag">// aide-mémoire final</div>
+        <h2>Ce qu'il faut retenir</h2>
+        <p>Les points les plus souvent tombés à l'examen, condensés en une page.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> Réglementation — Top 10</div>
+          <ol style="font-size:0.8rem; line-height:1.8; color:#c0c8d8; padding-left:1rem;">
+            <li>Seul équipement obligatoire : <strong>wattmètre</strong></li>
+            <li>Examen gratuit à l'ANFR, 20Q×2</li>
+            <li>Préfixe France métro : <strong>F4XXX</strong></li>
+            <li>CEPT T/R 61-01 = libre 3 mois</li>
+            <li>Spectre = <strong>domaine public État</strong></li>
+            <li>500 W max en HF (1,8–28 MHz)</li>
+            <li>CPCE art. L33-3 base légale RA</li>
+            <li>Détresse : obligation de secours</li>
+            <li>Certif. + indicatif délivrés par ANFR</li>
+            <li>Indicatif obligatoire à l'émission</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="icon">⚡</span> Technique — Top 10</div>
+          <ol style="font-size:0.8rem; line-height:1.8; color:#c0c8d8; padding-left:1rem;">
+            <li>λ(m) ≈ <strong>300 / f(MHz)</strong></li>
+            <li>Dipôle 1/2 onde : ~73 Ω</li>
+            <li>+3 dB = <strong>×2 puissance</strong></li>
+            <li>+10 dB = <strong>×10 puissance</strong></li>
+            <li>f₀ = 1/(2π√LC)</li>
+            <li>ROS 1:1 = parfait ; &gt;2 = problème</li>
+            <li>Couche F2 = propagation DX en HF</li>
+            <li>Filtre passe-bas = élimine harmoniques</li>
+            <li>Superhétérodyne : mélangeur → FI → démod.</li>
+            <li>SSB = 3 kHz, CW = 200 Hz, FM = 15 kHz</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🎯</span> Mnemotechniques utiles</div>
+        <ul>
+          <li><strong>Couches iono</strong> : "D'En Face" → D (jour seulement), E (sporadique), F (DX)</li>
+          <li><strong>dB</strong> : "3 dB = double la puissance" à retenir absolument</li>
+          <li><strong>SSB</strong> : "Sous 10 MHz → LSB ; sur 10 → USB"</li>
+          <li><strong>Antenne</strong> : longueur = 150/f pour le demi-onde. Diviser par 2 pour le quart d'onde.</li>
+          <li><strong>ROS</strong> : c'est le rapport entre onde incidente et onde réfléchie — idéalement 1:1</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📚</span> Ressources complémentaires</div>
+        <ul>
+          <li><strong>exam1.r-e-f.org</strong> : simulateur officiel d'examen (indispensable !)</li>
+          <li><strong>f4maj.fr</strong> : article de retour d'expérience sur l'examen</li>
+          <li><strong>anfr.fr/gerer/radioamateurs</strong> : page officielle ANFR avec inscription</li>
+          <li>Livre : <em>"Devenir radioamateur"</em> de Mellet & Faurez</li>
+          <li>Rejoindre un radioclub local pour bénéficier de cours et d'un encadrement</li>
+        </ul>
+        <div class="highlight" style="margin-top:0.8rem">Bon courage ! Avec tes bases en électronique de l'IG2I, tu as une longueur d'avance sur la partie technique. 73 (code Q = "Meilleures amitiés") 🎙️</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// Navigation
+const navItems = document.querySelectorAll('.nav-item');
+const sections = document.querySelectorAll('.section');
+
+function showSection(id) {
+  sections.forEach(s => s.classList.remove('active'));
+  navItems.forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.remove('active'));
+
+  const sec = document.getElementById('s-' + id);
+  if (sec) sec.classList.add('active');
+
+  navItems.forEach(n => {
+    if (n.dataset.section === id) n.classList.add('active');
+  });
+  document.querySelectorAll('.mobile-nav-item').forEach(n => {
+    if (n.dataset.section === id) n.classList.add('active');
+  });
+
+  // Update progress bar
+  const allSections = ['accueil','regl1','regl2','regl3','tech1','tech2','tech3','tech4','tech5','quiz1','quiz2','recap'];
+  const idx = allSections.indexOf(id);
+  document.getElementById('progressBar').style.width = ((idx+1)/allSections.length*100) + '%';
+
+  window.scrollTo(0, 0);
+}
+
+navItems.forEach(n => {
+  n.addEventListener('click', () => showSection(n.dataset.section));
+});
+
+// Mobile nav
+const mobileNav = document.getElementById('mobileNav');
+const navDefs = [
+  {id:'accueil',label:'Accueil'},
+  {id:'regl1',label:'Regl. 1'},
+  {id:'regl2',label:'Regl. 2'},
+  {id:'regl3',label:'Regl. 3'},
+  {id:'tech1',label:'Tech. 1'},
+  {id:'tech2',label:'Tech. 2'},
+  {id:'tech3',label:'Tech. 3'},
+  {id:'tech4',label:'Tech. 4'},
+  {id:'tech5',label:'Tech. 5'},
+  {id:'quiz1',label:'QCM Regl.'},
+  {id:'quiz2',label:'QCM Tech.'},
+  {id:'recap',label:'Recap'},
+];
+navDefs.forEach(({id,label}) => {
+  const el = document.createElement('div');
+  el.className = 'mobile-nav-item' + (id === 'accueil' ? ' active' : '');
+  el.dataset.section = id;
+  el.textContent = label;
+  el.addEventListener('click', () => showSection(id));
+  mobileNav.appendChild(el);
+});
+
+// ===== QUIZ DATA =====
+const quizRegl = [
+  {
+    q: "Quel est l'unique équipement obligatoire dans une station radioamateur ?",
+    opts: ["Un filtre secteur", "Un wattmètre (indicateur de puissance)", "Un oscilloscope", "Un journal de station"],
+    ans: 1,
+    exp: "Seul le wattmètre est obligatoire depuis les dernières modifications réglementaires. Le filtre secteur, bien que présent dans tous les équipements commerciaux CE, n'est plus considéré comme obligatoire depuis 2023."
+  },
+  {
+    q: "La recommandation CEPT T/R 61-01 permet à un radioamateur français de pratiquer sans formalité dans un pays CEPT membre pour une durée maximale de :",
+    opts: ["1 mois", "3 mois", "6 mois", "1 an"],
+    ans: 1,
+    exp: "La T/R 61-01 autorise la libre circulation des radioamateurs dans les pays CEPT signataires sans formalité pour les séjours de moins de 3 mois. Au-delà, il faut demander un indicatif local."
+  },
+  {
+    q: "Quelle organisation délivre le certificat d'opérateur et l'indicatif radioamateur en France ?",
+    opts: ["Le REF (Réseau des Émetteurs Français)", "L'ARCEP", "L'ANFR (Agence Nationale des Fréquences)", "Le Ministère de la Communication"],
+    ans: 2,
+    exp: "Depuis décembre 2014, c'est l'ANFR qui délivre les certificats d'opérateurs et les indicatifs d'appel, conformément au Code des Postes et Communications Électroniques."
+  },
+  {
+    q: "À qui appartient le spectre des fréquences radioélectriques en France ?",
+    opts: ["À l'ANFR", "À l'État (domaine public)", "Aux opérateurs de téléphonie", "À l'Union Européenne"],
+    ans: 1,
+    exp: "Selon l'article L41-1 du CPCE, l'ensemble du spectre des fréquences radioélectriques fait partie du domaine public de l'État. C'est le Premier Ministre qui répartit l'usage entre l'ARCEP, le CSA et les services de l'État."
+  },
+  {
+    q: "Quelle est la puissance maximale autorisée pour un radioamateur HAREC sur les bandes HF (1,810 à 28 MHz) en France ?",
+    opts: ["120 W", "250 W", "500 W", "1000 W"],
+    ans: 2,
+    exp: "La puissance maximale autorisée est de 500 W en HF (1,810 à 28 MHz), 250 W de 28 à 30 MHz, et 120 W au-dessus de 30 MHz."
+  },
+  {
+    q: "Que signifie le code Q 'QRM' ?",
+    opts: ["Cessation d'émission", "Brouillage d'origine atmosphérique", "Brouillage d'origine humaine", "Quelle est ma fréquence ?"],
+    ans: 2,
+    exp: "QRM = brouillage d'origine humaine (autres stations radio). QRN = parasites naturels/atmosphériques. À ne pas confondre !"
+  },
+  {
+    q: "Un radioamateur doit-il intervenir en cas d'urgence menaçant des vies humaines ?",
+    opts: ["Non, il ne peut émettre que sur ses bandes autorisées", "Oui, il a l'obligation de prêter concours même hors de ses bandes", "Oui, mais uniquement avec l'accord de l'ANFR", "Cela dépend de sa classe de licence"],
+    ans: 1,
+    exp: "Un radioamateur a l'obligation légale et morale de prêter secours en cas de péril pour des vies humaines, et peut pour cela dépasser les limites habituelles de fréquence et de puissance."
+  },
+  {
+    q: "Quel indicatif un radioamateur français obtiendra-t-il pour la France métropolitaine après l'examen HAREC ?",
+    opts: ["F0XXX", "F4XXX", "F8XXX", "FT4XXX"],
+    ans: 1,
+    exp: "La classe unique actuelle (HAREC) donne droit au préfixe F4 en France métropolitaine. F0 correspond à l'ancienne classe 3 (Novice), qui n'est plus délivrée."
+  },
+  {
+    q: "Quel texte constitue la base de la réglementation radioamateur au niveau international ?",
+    opts: ["Le code des postes français (CPCE)", "Le règlement des radiocommunications de l'UIT (RR)", "La directive européenne R&TTE", "L'arrêté du 21/09/2000"],
+    ans: 1,
+    exp: "Le Règlement des Radiocommunications de l'UIT est le texte fondamental mondial. La résolution n°640 du RR traite spécifiquement des radioamateurs."
+  },
+  {
+    q: "Combien de classes d'opérateur radioamateur existe-t-il actuellement en France ?",
+    opts: ["3 classes (novice, intermédiaire, HAREC)", "2 classes (F0 et HAREC)", "1 classe unique (HAREC)", "4 classes selon la bande utilisée"],
+    ans: 2,
+    exp: "Il n'existe plus qu'une seule classe d'examen en France : la classe HAREC. La classe 3 (Novice, F0) n'est plus délivrée depuis 2012, et la classe 1 (télégraphie obligatoire) a été supprimée."
+  }
+];
+
+const quizTech = [
+  {
+    q: "Quelle est la longueur d'un dipôle demi-onde pour la fréquence de 145 MHz (bande 2 m) ?",
+    opts: ["~50 cm", "~1 m", "~2 m", "~4 m"],
+    ans: 1,
+    exp: "λ/2 ≈ 150/f(MHz) = 150/145 ≈ 1,03 m. En pratique, avec le facteur de raccourcissement (~0,95), on obtient environ 97 cm."
+  },
+  {
+    q: "Une augmentation de +3 dB correspond à quelle multiplication de puissance ?",
+    opts: ["×1,5", "×2", "×3", "×10"],
+    ans: 1,
+    exp: "+3 dB = doubler la puissance. +10 dB = multiplier par 10. Ces deux valeurs sont fondamentales et à connaître par cœur pour l'examen."
+  },
+  {
+    q: "Quelle couche de l'ionosphère est principalement responsable de la propagation DX en HF (liaisons intercontinentales) ?",
+    opts: ["Couche D", "Couche E", "Couche F2", "Troposphère"],
+    ans: 2,
+    exp: "La couche F2 (150-400 km d'altitude) est la principale responsable de la propagation sur de longues distances en HF. Elle est plus haute et donc permet des sauts plus longs que la couche E."
+  },
+  {
+    q: "Quelle est l'impédance standard d'un câble coaxial utilisé en HF radioamateur ?",
+    opts: ["25 Ω", "50 Ω", "75 Ω", "100 Ω"],
+    ans: 1,
+    exp: "50 Ω est le standard en radioamateurisme et usage professionnel HF. Le 75 Ω est utilisé pour la télévision et les équipements de câble. Un dipôle 1/2 onde a une impédance d'environ 73 Ω, proche de 50 Ω."
+  },
+  {
+    q: "Pour filtrer les harmoniques en sortie d'un émetteur, quel type de filtre utilise-t-on ?",
+    opts: ["Filtre passe-haut", "Filtre passe-bas", "Filtre passe-bande", "Filtre coupe-bande"],
+    ans: 1,
+    exp: "Un filtre passe-bas laisse passer la fréquence fondamentale et atténue les harmoniques (2f, 3f...) qui sont plus hautes. C'est obligatoire en sortie de tout émetteur pour ne pas brouiller d'autres services."
+  },
+  {
+    q: "Dans un récepteur superhétérodyne, que produit le mélangeur ?",
+    opts: ["L'amplification du signal reçu", "La démodulation du signal audio", "Une fréquence intermédiaire (FI) à partir du signal et de l'oscillateur local", "La sélection de l'antenne"],
+    ans: 2,
+    exp: "Le mélangeur combine le signal reçu et l'oscillateur local (OL) pour produire une fréquence intermédiaire (FI) fixe. La FI est ensuite amplifiée et filtrée avec une sélectivité constante, indépendamment de la fréquence reçue."
+  },
+  {
+    q: "Un ROS de 2:1 signifie que la puissance réfléchie vers l'émetteur est d'environ :",
+    opts: ["0%", "11%", "25%", "50%"],
+    ans: 1,
+    exp: "Un ROS de 2:1 correspond à environ 11% de puissance réfléchie — ce qui est la limite raisonnable. ROS 1:1 = 0% réfléchi (parfait). ROS 3:1 = ~25% réfléchi."
+  },
+  {
+    q: "La réactance capacitive XC d'un condensateur quand la fréquence augmente :",
+    opts: ["Augmente proportionnellement", "Reste constante", "Diminue (le condensateur se comporte comme un court-circuit en HF)", "Double à chaque octave"],
+    ans: 2,
+    exp: "XC = 1/(2πfC). Quand f augmente, XC diminue. À très haute fréquence, un condensateur se comporte presque comme un court-circuit. C'est l'inverse pour une inductance (XL = 2πfL augmente avec f)."
+  },
+  {
+    q: "Quel mode d'émission est le plus efficace en bande passante pour une communication vocale en HF ?",
+    opts: ["AM (onde entière)", "FM", "SSB (bande latérale unique)", "FM à bande large"],
+    ans: 2,
+    exp: "La SSB n'émet qu'une seule bande latérale (environ 3 kHz) au lieu des 9 kHz d'une AM, et concentre toute la puissance dans le signal utile. C'est le mode standard pour la voix en HF."
+  },
+  {
+    q: "Quelle est la fréquence de résonance d'un circuit LC avec L = 1 µH et C = 100 pF ?",
+    opts: ["1 MHz", "15,9 MHz", "50 MHz", "100 MHz"],
+    ans: 1,
+    exp: "f₀ = 1/(2π√(LC)) = 1/(2π√(10⁻⁶ × 100×10⁻¹²)) = 1/(2π√(10⁻¹⁶)) = 1/(2π × 10⁻⁸) ≈ 15,9 MHz."
+  }
+];
+
+// QUIZ RENDERING
+function renderQuiz(questions, containerId, scoreId, scoreValId, scoreMsgId, key) {
+  const container = document.getElementById(containerId);
+  let answered = 0;
+  let correct = 0;
+
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = key + '-q-' + qi;
+
+    let optsHtml = q.opts.map((o, oi) =>
+      `<button class="quiz-opt" data-qi="${qi}" data-oi="${oi}" onclick="answerQuiz('${key}',${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="quiz-question">${qi+1}. ${q.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+      <div class="quiz-explanation" id="${key}-exp-${qi}">💡 ${q.exp}</div>
+    `;
+    container.appendChild(div);
+  });
+
+  window['_quiz_' + key] = { questions, answered: 0, correct: 0, total: questions.length };
+}
+
+function answerQuiz(key, qi, oi) {
+  const state = window['_quiz_' + key];
+  const q = state.questions[qi];
+  const qDiv = document.getElementById(key + '-q-' + qi);
+  const btns = qDiv.querySelectorAll('.quiz-opt');
+
+  // Prevent re-answering
+  if (qDiv.dataset.answered) return;
+  qDiv.dataset.answered = '1';
+
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.ans) b.classList.add('correct');
+    else if (i === oi && oi !== q.ans) b.classList.add('wrong');
+  });
+
+  document.getElementById(key + '-exp-' + qi).classList.add('show');
+
+  if (oi === q.ans) state.correct++;
+  state.answered++;
+
+  if (state.answered === state.total) {
+    const scoreEl = document.getElementById('score-' + key);
+    const valEl = document.getElementById('score-' + key + '-val');
+    const msgEl = document.getElementById('score-' + key + '-msg');
+    const pct = Math.round(state.correct/state.total*100);
+    valEl.textContent = state.correct + '/' + state.total + ' (' + pct + '%)';
+    const msgs = pct >= 80 ? "Excellent ! Tu es prêt(e) pour l'examen ✅" :
+                  pct >= 50 ? "Bien ! Révise encore un peu les points ratés 📖" :
+                  "Reprends les chapitres correspondants et réessaie 🔄";
+    msgEl.textContent = msgs;
+    scoreEl.classList.add('show');
+  }
+}
+
+function resetQuiz(key) {
+  const containerId = 'quiz-' + key + '-container';
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  document.getElementById('score-' + key).classList.remove('show');
+  const questions = key === 'regl' ? quizRegl : quizTech;
+  renderQuiz(questions, containerId, 'score-' + key, 'score-' + key + '-val', 'score-' + key + '-msg', key);
+}
+
+// Init quizzes
+renderQuiz(quizRegl, 'quiz-regl-container', 'score-regl', 'score-regl-val', 'score-regl-msg', 'regl');
+renderQuiz(quizTech, 'quiz-tech-container', 'score-tech', 'score-tech-val', 'score-tech-msg', 'tech');
+</script>
+</body>
+</html>
